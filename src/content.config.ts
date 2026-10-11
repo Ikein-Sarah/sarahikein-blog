@@ -14,6 +14,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// Also show heroImage at the top of the post page (it always shows on the /blog card)
+			showHero: z.boolean().optional(),
 		}),
 });
 

@@ -1,114 +1,117 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { getCollection } from 'astro:content';
+import placeholder from '../../assets/blog-placeholder-1.png';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <section class="block">
+        <h1>Sarah's Writings</h1>
+
+        <ul class="posts">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`} class="post-card">
+                <Image
+                  src={post.data.heroImage ?? placeholder}
+                  alt=""
+                  class="thumb"
+                  widths={[400, 800]}
+                  sizes="(min-width: 720px) 720px, 100vw"
+                />
+                <div class="card-body">
+                  <h2>{post.data.title}</h2>
+                  <p class="desc">{post.data.description}</p>
+                  <span class="meta"><FormattedDate date={post.data.pubDate} /></span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {posts.length === 0 && (
+          <p class="empty">No posts yet.</p>
+        )}
+      </section>
+    </main>
+    <Footer />
+  </body>
 </html>
+
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 48px;
+  }
+
+  .posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+
+  .post-card {
+    display: block;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    background: #111214;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .post-card:hover {
+    border-color: #4a9eff;
+    transform: translateY(-2px);
+  }
+
+  .thumb {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body { padding: 24px 26px 28px; }
+
+  .card-body h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #f2f2f2;
+  }
+  .desc {
+    color: #a6a6a6;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+  .meta {
+    color: #6f6f6f;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .empty { color: #888; }
+
+  @media (max-width: 600px) {
+    main { padding: 48px 20px 72px; }
+    .thumb { height: 200px; }
+    .card-body { padding: 20px 20px 24px; }
+  }
+</style>

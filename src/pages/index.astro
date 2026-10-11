@@ -1,49 +1,274 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+import '../styles/portfolio.css';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+
+  <body class="portfolio-page">
+    <Header />
+
+    <main class="portfolio-main">
+
+      <!-- Hero -->
+      <section class="portfolio-hero">
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            Technical (Content) Writer
+          </div>
+
+          <h1>
+            Sarah's
+            <span>Portfolio.</span>
+          </h1>
+
+          <div class="hero-bio">
+            <p> Hi, I'm Sarah. I've worked in technical content for the past two years, 
+            researching complex topics, building projects, and turning what I learn into content 
+            people can actually understand. </p>
+
+            <p> I've written content that has reached thousands of people, and I also build AI 
+            and data projects as part of my research process. This helps me go beyond 
+            surface-level explanations and create content that's useful, accurate, and engaging. </p>
+
+            <p> I also write developer content, including documentation, tutorials, guides, and 
+            technical explainers. I enjoy taking something that feels complicated and breaking it 
+            down into something clear and useful. </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="mailto:elosarah85@gmail.com" class="btn-primary">
+              Let's work together
+              <span>↗</span>
+            </a>
+
+            <a href="https://github.com/Ikein-Sarah" class="btn-secondary">
+              GitHub
+            </a>
+
+            <a href="https://linkedin.com/in/ikein-sarah-51b664224" class="btn-secondary">
+              LinkedIn
+            </a>
+
+            <a href="#writing" class="btn-secondary">
+              Read my writing
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <div class="photo-frame">
+            <img src="/images/profile.jpg" alt="Sarah Ikein" class="avatar" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="portfolio-section services-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-number">02</span>
+            <h2>What I can do for you</h2>
+          </div>
+
+          <p>
+            I create clear, well-researched content that helps people understand
+            products, ideas, and technology.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card service-blue">
+            <div class="card-top">
+              <span class="card-number">01</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <h3>Blog posts & articles</h3>
+
+            <p>
+              Research-driven technical content that explains complex ideas
+              clearly and keeps readers engaged.
+            </p>
+
+            <div class="card-label">RESEARCH · WRITE · CONNECT</div>
+          </article>
+
+
+          <article class="service-card service-purple">
+            <div class="card-top">
+              <span class="card-number">02</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <h3>Website content</h3>
+
+            <p>
+              Clear, useful content that helps visitors understand your
+              product, what it does, and why it matters.
+            </p>
+
+            <div class="card-label">CLARITY · POSITIONING · CONTENT</div>
+          </article>
+
+
+          <article class="service-card service-green">
+            <div class="card-top">
+              <span class="card-number">03</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <h3>Developer documentation</h3>
+
+            <p>
+              Getting-started guides, API documentation, and technical
+              explainers that help developers understand and use a product.
+            </p>
+
+            <div class="card-label">DOCS · APIS · CONCEPTS</div>
+          </article>
+
+
+          <article class="service-card service-blue">
+            <div class="card-top">
+              <span class="card-number">04</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <h3>Tutorials & guides</h3>
+
+            <p>
+              Practical walkthroughs that take readers from a question to a
+              working result, including the confusing parts along the way.
+            </p>
+
+            <div class="card-label">BUILD · LEARN · EXPLAIN</div>
+          </article>
+
+
+          <article class="service-card service-purple">
+            <div class="card-top">
+              <span class="card-number">05</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <h3>Technical video scripts</h3>
+
+            <p>
+              Well-researched scripts for AI, data, and technology content that
+              make complicated ideas easier to understand without losing the
+              details that matter.
+            </p>
+
+            <div class="card-label">RESEARCH · SCRIPT · STORY</div>
+          </article>
+
+        </div>
+      </section>
+
+
+      <!-- Writing -->
+      <section class="portfolio-section writing-section" id="writing">
+        <div class="section-heading writing-heading">
+          <div>
+            <span class="section-number">03</span>
+            <h2>Selected writing</h2>
+          </div>
+
+          <a href="/blog" class="view-all">
+            View all writing <span>→</span>
+          </a>
+        </div>
+
+        <div class="writing-list">
+          {posts.map((post, index) => (
+            <a href={`/blog/${post.id}/`} class="writing-item">
+              <div class="writing-index">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+
+              <div class="writing-content">
+                <h3>{post.data.title}</h3>
+
+                {post.data.description && (
+                  <p>{post.data.description}</p>
+                )}
+              </div>
+
+              <div class="writing-meta">
+                <FormattedDate date={post.data.pubDate} />
+                <span class="writing-arrow">↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+
+      <!-- Approach -->
+      <section class="approach-section">
+        <div class="approach-label">
+          <span class="section-number">04</span>
+          <span>How I work</span>
+        </div>
+
+        <div class="approach-content">
+          <h2>
+            Let's create something
+            <em>worth reading.</em>
+          </h2>
+
+          <p>
+            Whether you need technical content, research, documentation, or a
+            script, let's work together to turn your ideas into something clear,
+            useful, and engaging.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- Contact -->
+      <section class="portfolio-contact">
+        <div class="contact-number">05</div>
+
+        <div class="contact-content">
+          <span class="contact-label">
+            Need content?
+          </span>
+
+          <h2>
+            let's<br />
+            <span>talk.</span>
+          </h2>
+
+          <p>
+            Tell me what you're building and need help with!
+          </p>
+
+          <a href="mailto:elosarah85@gmail.com" class="contact-email">
+            elosarah85@gmail.com
+            <span>↗</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
 </html>
