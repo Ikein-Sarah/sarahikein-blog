@@ -8,8 +8,33 @@ import { getCollection } from 'astro:content';
 
 import '../styles/portfolio.css';
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const MEDIUM_PROFILE = 'https://medium.com/@ikein_sarah';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const local = (id: string) => {
+  const post = posts.find((p) => p.id === id);
+  if (!post) throw new Error(`Featured post "${id}" not found`);
+  return {
+    title: post.data.title,
+    description: post.data.description,
+    href: `/blog/${post.id}/`,
+    date: post.data.pubDate,
+    external: false,
+  };
+};
+
+// The three articles shown in the portfolio, in display order.
+const featured = [
+  local('docker-compose'),
+  {
+    title: 'Hybrid Search vs Agentic File Search: Which Approach Works Better?',
+    description: 'A comparison of hybrid search and agentic file search, and when each approach works better.',
+    href: 'https://medium.com/@ikein_sarah/hybrid-search-vs-agentic-file-search-which-approach-works-better-82a64798b466',
+    date: undefined,
+    external: true,
+  },
+  local('codebase-with-graphify'),
+];
 ---
 
 <html lang="en">
@@ -196,27 +221,37 @@ const posts = (await getCollection('blog'))
         </div>
 
         <div class="writing-list">
-          {posts.map((post, index) => (
-            <a href={`/blog/${post.id}/`} class="writing-item">
+          {featured.map((item, index) => (
+            <a
+              href={item.href}
+              class="writing-item"
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <div class="writing-index">
                 {String(index + 1).padStart(2, '0')}
               </div>
 
               <div class="writing-content">
-                <h3>{post.data.title}</h3>
+                <h3>{item.title}</h3>
 
-                {post.data.description && (
-                  <p>{post.data.description}</p>
+                {item.description && (
+                  <p>{item.description}</p>
                 )}
               </div>
 
               <div class="writing-meta">
-                <FormattedDate date={post.data.pubDate} />
+                {item.date ? <FormattedDate date={item.date} /> : <span>Medium</span>}
                 <span class="writing-arrow">↗</span>
               </div>
             </a>
           ))}
         </div>
+
+        <p class="more-writing">
+          <a href={MEDIUM_PROFILE} target="_blank" rel="noopener noreferrer">
+            Check out more of my articles on Medium <span>↗</span>
+          </a>
+        </p>
       </section>
 
 

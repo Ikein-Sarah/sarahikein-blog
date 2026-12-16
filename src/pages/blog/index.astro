@@ -8,8 +8,14 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 import { getCollection } from 'astro:content';
 import placeholder from '../../assets/blog-placeholder-1.png';
 
-const posts = (await getCollection('blog'))
+const MEDIUM_PROFILE = 'https://medium.com/@ikein_sarah';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const hybridSearch = {
+  title: 'Hybrid Search vs Agentic File Search: Which Approach Works Better?',
+  description: 'A comparison of hybrid search and agentic file search, and when each approach works better.',
+  href: 'https://medium.com/@ikein_sarah/hybrid-search-vs-agentic-file-search-which-approach-works-better-82a64798b466',
+};
 ---
 
 <html lang="en">
@@ -41,7 +47,20 @@ const posts = (await getCollection('blog'))
               </a>
             </li>
           ))}
+          <li>
+            <a href={hybridSearch.href} class="post-card" target="_blank" rel="noopener noreferrer">
+              <div class="card-body">
+                <h2>{hybridSearch.title}</h2>
+                <p class="desc">{hybridSearch.description}</p>
+                <span class="meta">On Medium ↗</span>
+              </div>
+            </a>
+          </li>
         </ul>
+
+        <p class="more-writing">
+          <a href={MEDIUM_PROFILE} target="_blank" rel="noopener noreferrer">Check out more of my articles on Medium ↗</a>
+        </p>
 
         {posts.length === 0 && (
           <p class="empty">No posts yet.</p>
@@ -108,6 +127,10 @@ const posts = (await getCollection('blog'))
   }
 
   .empty { color: #888; }
+
+  .more-writing { margin: 32px 0 0; }
+  .more-writing a { color: #4a9eff; font-weight: 500; text-decoration: none; }
+  .more-writing a:hover { text-decoration: underline; }
 
   @media (max-width: 600px) {
     main { padding: 48px 20px 72px; }

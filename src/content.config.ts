@@ -16,6 +16,8 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			// Also show heroImage at the top of the post page (it always shows on the /blog card)
 			showHero: z.boolean().optional(),
+			// Hidden from the site when true
+			draft: z.boolean().optional(),
 		}),
 });
 

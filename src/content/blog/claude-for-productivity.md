@@ -1,6 +1,7 @@
 ---
 title: "5 Claude Features Most People Don't Know About"
 description: 'Learn five practical ways to use Claude beyond simple chat'
+draft: true
 pubDate: 'Aug 25 2026'
 tags: ['AI', 'Productivity', 'Claude']
 heroImage: '../../assets/blog-placeholder-1.png'

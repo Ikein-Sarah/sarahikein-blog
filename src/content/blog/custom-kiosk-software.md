@@ -1,6 +1,7 @@
 ---
 title: 'Interactive Kiosk Development: What Custom Kiosk Software Should Do'
 description: 'What custom kiosk software is, how it improves customer interactions, and the features it should include.'
+draft: true
 pubDate: 'Oct 8 2026'
 tags: ['Product', 'Software Development', 'Customer Experience']
 heroImage: '../../assets/kiosk-woman.png'

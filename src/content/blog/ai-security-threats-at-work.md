@@ -1,6 +1,7 @@
 ---
 title: 'AI Security Threats at Work: YouTube Script'
 description: 'A long-form YouTube script on prompt injection, supply chain attacks, and AI-powered social engineering, written for a technical audience.'
+draft: true
 pubDate: 'June 8 2026'
 tags: ['Scriptwriting', 'AI', 'Security']
 heroImage: '../../assets/script-cover.png'

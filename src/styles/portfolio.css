@@ -413,6 +413,24 @@
   border-bottom: 1px solid #dcded8;
 }
 
+.more-writing {
+  margin: 28px 0 0;
+  font-size: 15px;
+}
+
+.more-writing a {
+  color: #5a55d6;
+  font-weight: 500;
+}
+
+.more-writing a span {
+  margin-left: 6px;
+}
+
+.more-writing a:hover {
+  color: #3935a8;
+}
+
 .writing-item {
   display: grid;
   grid-template-columns: 70px 1fr auto;
